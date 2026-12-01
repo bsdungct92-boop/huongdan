@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn người bệnh phẫu thuật</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, kind, clinical — a leaflet a nurse hands over at discharge, read by older patients on a phone.
+   IDEA: the printed ward leaflet with pictogram figures, like hospital wayfinding signs.
+   PICTURE: a body map whose glowing points open each operation; pictogram scenes for every do / don't.
+   COLOUR and TYPE: hospital blue band, white paper, orange for the operated part, red only for danger. Be Vietnam Pro.
+   LAYOUT: one column, large type, big tap targets; body map beside the list on wide screens, stacked on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1620);--ink:light-dark(#14283c,#e6edf5);--mut:light-dark(#4a6075,#a9b9c9);
+--blue:light-dark(#1a5fb4,#6fa8f0);--band:light-dark(#1a5fb4,#14365f);--soft:light-dark(#eaf2fc,#16263a);
+--line:light-dark(#d3e1f1,#26384d);--hl:light-dark(#f08a24,#ffa64d);--red:light-dark(#c8371d,#ff7a5c);
+--redsoft:light-dark(#fdeeea,#3a1c16);--fig:light-dark(#2a4a69,#cfdcea);--fig2:light-dark(#9fb6cc,#5d7690);
+--body:light-dark(#cfe0f3,#2a4260);--prop:light-dark(#b9c7d6,#4a5d72);--okc:light-dark(#1a5fb4,#6fa8f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.top{background:var(--band);color:#fff}
+header.top .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center;min-height:44px}
+.brand svg{flex:none}
+.qrlink{color:#fff;font-size:15px;min-height:44px;display:flex;align-items:center}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 12px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(24px,3.2vw,32px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 4px;line-height:1.3}
+.lead{font-size:19px;color:var(--mut);max-width:62ch;margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.map{background:var(--soft);border-radius:28px;padding:14px;aspect-ratio:220/300}
+.map svg{width:100%;height:100%;display:block}
+.hot{cursor:pointer}
+.hot .ring{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hot .ring{animation:none;opacity:.35}}
+.list{display:grid;gap:12px;margin-top:22px}
+.card{display:grid;grid-template-columns:56px minmax(0,1fr) 24px;gap:14px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink);background:var(--bg);min-height:76px}
+.card:hover,.card:focus-visible{border-color:var(--blue);outline:none}
+.card .ic{width:56px;height:56px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
+.card p{margin:0;color:var(--mut);font-size:15px;line-height:1.4}
+.chev{color:var(--blue);font-size:26px;line-height:1}
+.note{font-size:15px;color:var(--mut);margin-top:18px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;text-decoration:none;color:#fff;font-size:16px}
+.phero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center}
+.phero .map{padding:8px;border-radius:22px;background:rgba(255,255,255,.12)}
+.phero .lead{color:#dbe8f7}
+.chips{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips .scroll{display:flex;gap:8px;padding:10px max(5vw,16px);max-width:1100px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.chips a{flex:none;padding:10px 16px;border-radius:999px;background:var(--soft);text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.chips a.dang{background:var(--redsoft);color:var(--red)}
+section.sec{scroll-margin-top:70px;border-bottom:1px solid var(--line)}
+ul.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:760px}
+ul.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+ul.steps li::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--soft) no-repeat center/18px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%231a5fb4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.exc{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
+.exc.no{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
+.exc .pic{background:var(--soft);aspect-ratio:240/150}
+.exc.no .pic{background:var(--redsoft)}
+.exc .pic svg{width:100%;height:100%;display:block}
+.exc .txt{padding:12px 16px 16px}
+.exc .tag{font-size:14px;font-weight:700;color:var(--okc)}
+.exc.no .tag{color:var(--red)}
+.exc p{margin:4px 0 0;font-size:16px;line-height:1.5;color:var(--mut)}
+.danger{background:var(--redsoft);border-radius:24px;padding:clamp(18px,3vw,32px);max-width:860px}
+.danger h2{color:var(--red)}
+.dl{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.dl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border-radius:16px;padding:10px 14px}
+.dl svg{width:52px;height:52px}
+.call{margin-top:16px;font-weight:700;color:var(--red);font-size:19px}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.tl li{background:var(--soft);border-radius:14px;padding:10px 16px;font-weight:600;white-space:nowrap}
+footer{background:var(--soft);font-size:15px;color:var(--mut)}
+footer p{margin:0 0 6px;max-width:70ch}
+.qrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.qrc{border:2px solid var(--line);border-radius:18px;padding:16px;text-align:center;background:#fff;color:#14283c}
+.qrc .q{width:180px;height:180px;margin:0 auto 10px}
+.qrc .q img,.qrc .q canvas{width:180px!important;height:180px!important}
+.qrc b{display:block;font-size:16px;line-height:1.3}
+.qrc small{display:block;font-size:13px;word-break:break-all;color:#4a6075;margin-top:6px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.map{max-width:280px;margin:0 auto;width:100%}.phero{grid-template-columns:minmax(0,1fr) 96px}}
+@media print{header.top,.chips,footer,.noprint{display:none}.qrc{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><div class="band wrap" style="padding-block:10px">
+  <a class="brand" href="#trang-chu"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="8" fill="#fff"/><path d="M15 7v16M7 15h16" stroke="#1a5fb4" stroke-width="5" stroke-linecap="round"/></svg>Hướng dẫn người bệnh · Khoa Ngoại</a>
+  <a class="qrlink noprint" href="#ma-qr">Mã QR để in</a>
+</div></header>
+<main id="app"><div class="band wrap"><h1>Hướng dẫn người bệnh trước và sau phẫu thuật</h1><p class="lead">Đang tải nội dung…</p></div></main>
+<footer><div class="band wrap">
+  <p><b>Biên soạn:</b> BS. Nguyễn Tiến Dũng – khoa Ngoại tổng hợp.</p>
+  <p>Tài liệu tham khảo dành cho người bệnh và người nhà. Các mốc thời gian là thường gặp; luôn làm theo chỉ dẫn cụ thể của bác sĩ điều trị.</p>
+  <p>Khi có dấu hiệu nguy hiểm: gọi <b>115</b> hoặc đến cơ sở y tế gần nhất.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ---------- pictogram drawing ---------- */
+const S=(w,c)=>`fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+const pl=(pts,w,c)=>`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" ${S(w,c)}/>`;
+/* j: h head, n neck, p pelvis, lk/lf front knee/foot, rk/rf back knee/foot, le/lh front elbow/hand, re/rh back elbow/hand
+   hl: 'leg' | 'arm' | 'body' marks the operated part in orange */
+function fig(j,hl){
+  const F='var(--fig)',B='var(--fig2)',H='var(--hl)';
+  let s='';
+  if(j.rk) s+=pl([j.p,j.rk,j.rf],12,B);
+  if(j.re) s+=pl([j.n,j.re,j.rh],9,B);
+  s+=pl([j.n,j.p],17,hl==='body'?H:F);
+  if(j.lk) s+=pl([j.p,j.lk,j.lf],12,hl==='leg'?H:F);
+  if(j.le) s+=pl([j.n,j.le,j.lh],9,hl==='arm'?H:F);
+  s+=`<circle cx="${j.h[0]}" cy="${j.h[1]}" r="12" fill="${F}"/>`;
+  return s;
+}
+const P='var(--prop)';
+const bed=(y=100)=>`<rect x="14" y="${y}" width="212" height="10" rx="5" fill="${P}"/><path d="M24 ${y+10}v24M216 ${y+10}v24" ${S(6,P)}/>`;
+const floor=`<path d="M10 136H230" ${S(3,P)} opacity=".6"/>`;
+const pillow=(x,y,rx=22,ry=8)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="var(--bg)" stroke="${P}" stroke-width="3"/>`;
+const arrow=(x1,y1,x2,y2,c='var(--blue)')=>{const a=Math.atan2(y2-y1,x2-x1),L=8;
+  return `<path d="M${x1} ${y1}L${x2} ${y2}M${x2-L*Math.cos(a-0.5)} ${y2-L*Math.sin(a-0.5)}L${x2} ${y2}L${x2-L*Math.cos(a+0.5)} ${y2-L*Math.sin(a+0.5)}" ${S(3.5,c)}/>`};
+const arc=(cx,cy,r,a1,a2,c='var(--blue)')=>{const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+  const [x1,y1]=p(a1),[x2,y2]=p(a2),[x0,y0]=p(a2-14);
+  return `<path d="M${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}" ${S(3.5,c)}/>`+arrow(x0,y0,x2,y2,c).replace(/M[^L]*L[^M]*/,'');};
+const badge=ok=>ok
+ ?`<circle cx="218" cy="22" r="15" fill="var(--blue)"/><path d="M210 22l5 5 10-11" ${S(3.5,'#fff')}/>`
+ :`<circle cx="218" cy="22" r="15" fill="var(--red)"/><path d="M211 15l14 14M225 15l-14 14" ${S(3.5,'#fff')}/>`;
+const svg=(inner,ok)=>`<svg viewBox="0 0 240 150" role="img" aria-hidden="true">${inner}${ok===undefined?'':badge(ok)}</svg>`;
+
+/* supine body on bed (y=92) */
+const sup=(legs,arms={})=>Object.assign({h:[40,86],n:[58,92],p:[120,92],le:[82,99],lh:[106,99]},arms,legs);
+const D={
+ ankle:svg(bed()+fig(sup({lk:[160,92],lf:[198,90],rk:[160,95],rf:[198,94]}),'leg')+arc(205,82,13,-120,40),true),
+ quad:svg(bed()+fig(sup({lk:[160,92],lf:[198,92],rk:[160,95],rf:[198,95]}),'leg')+arrow(160,58,160,80),true),
+ slr:svg(bed()+fig(sup({lk:[157,76],lf:[194,60],rk:[146,70],rf:[166,95]}),'leg')+arrow(206,74,206,44),true),
+ kneepillow:svg(bed()+pillow(160,92,20,9)+fig(sup({lk:[160,80],lf:[198,93],rk:[160,83],rf:[198,96]}),'leg'),false),
+ ice:svg(bed()+pillow(185,89,28,10)+fig(sup({lk:[158,84],lf:[200,76],rk:[160,95],rf:[198,95]}),'leg')+`<rect x="146" y="68" width="24" height="12" rx="4" fill="#7cc4f2" stroke="#3b8fd1" stroke-width="2"/><path d="M152 64v-6M158 64v-8M164 64v-6" ${S(2.5,'#3b8fd1')}/>`,true),
+ highchair:svg(floor+`<path d="M98 88h56M100 88v48M152 88v48M150 88V36" ${S(6,P)}/>`+fig({h:[112,20],n:[116,36],p:[122,84],lk:[170,92],lf:[172,132],rk:[166,95],rf:[166,133],le:[132,62],lh:[156,80],re:[128,64],rh:[150,82]},'leg')+`<path d="M122 84L170 92" stroke-dasharray="3 5" ${S(2,'var(--blue)')}/>`,true),
+ deepbend:svg(floor+`<path d="M78 110h46M80 110v26M122 110v26" ${S(6,P)}/>`+fig({h:[168,64],n:[150,74],p:[100,106],lk:[146,84],lf:[150,133],rk:[140,88],rf:[142,133],le:[164,100],lh:[176,126],re:[158,102],rh:[168,128]},'leg')+`<rect x="176" y="122" width="22" height="13" rx="3" fill="${P}"/>`,false),
+ cross:svg(floor+`<path d="M86 88h50M88 88v48M134 88v48M88 88V36" ${S(6,P)}/>`+fig({h:[108,20],n:[110,36],p:[112,84],rk:[156,88],rf:[156,132],lk:[154,80],lf:[134,114],le:[126,62],lh:[146,76],re:[122,64],rh:[142,78]},'leg'),false),
+ sidepillow:svg(bed()+fig({h:[40,80],n:[58,87],p:[118,90],rk:[158,98],rf:[198,99],re:[84,96],rh:[104,98]})+pillow(160,90,14,7)+fig({h:[40,80],n:[58,87],p:[118,90],lk:[160,80],lf:[198,86],le:[82,94],lh:[100,86]},'leg'),true),
+ walker:svg(floor+`<path d="M128 76h44M132 76v60M168 76v60M150 76v8" ${S(5,P)}/>`+fig({h:[96,22],n:[100,38],p:[104,86],rk:[98,110],rf:[90,133],lk:[114,110],lf:[120,133],re:[118,58],rh:[132,76],le:[122,60],lh:[134,76]},'leg')+arrow(180,110,206,110),true),
+ crutch:svg(floor+fig({h:[100,22],n:[102,38],p:[104,86],rk:[100,110],rf:[96,133],lk:[118,104],lf:[128,116],re:[112,64],rh:[122,84],le:[116,64],lh:[126,84]},'leg')+`<path d="M114 46L136 134M106 46L84 134M108 44h12M100 44h10" ${S(5,P)}/>`,true),
+ sling:svg(floor+fig({h:[120,22],n:[120,38],p:[120,86],rk:[114,110],rf:[112,133],lk:[126,110],lf:[128,133],re:[108,62],rh:[104,86],le:[108,70],lh:[138,66]},'arm')+`<path d="M104 64q18 18 40 0l-4 12q-18 10-34 0z" fill="#7cc4f2" opacity=".85"/><path d="M110 40L106 66M126 38L142 64" ${S(3,'#3b8fd1')}/>`,true),
+ recline:svg(`<path d="M30 104L74 46l18 6-34 52zM58 104h150" ${S(8,P)}/><path d="M40 112v22M200 112v22" ${S(6,P)}/>`+fig({h:[78,40],n:[86,56],p:[112,98],lk:[154,94],lf:[196,98],rk:[154,97],rf:[196,100],le:[100,84],lh:[122,78],re:[96,80],rh:[114,92]},'arm')+pillow(108,86,12,6),true),
+ handball:svg(`<g transform="translate(20 0)">`+fig({h:[100,22],n:[102,38],p:[104,90],le:[112,70],lh:[140,66],re:[90,66],rh:[86,90]},'arm')+`</g><circle cx="166" cy="66" r="13" fill="var(--hl)" opacity=".85"/>`+arc(166,66,24,200,320)+arc(166,66,24,20,140),true),
+ liftbag:svg(floor+fig({h:[110,22],n:[112,38],p:[114,86],rk:[108,110],rf:[104,133],lk:[120,110],lf:[124,133],re:[102,62],rh:[100,86],le:[126,62],lh:[132,92]},'arm')+`<path d="M126 92h18v26h-24z" fill="${P}"/><path d="M128 92q4-8 8 0" ${S(2.5,P)}/>`,false),
+ walk:svg(floor+fig({h:[110,22],n:[112,38],p:[114,86],rk:[104,110],rf:[94,133],lk:[126,108],lf:[134,133],re:[104,62],rh:[100,84],le:[124,62],lh:[134,80]},'body')+arrow(160,100,196,100),true),
+ cough:svg(`<path d="M70 100h110M74 100v36M176 100v36" ${S(6,P)}/>`+fig({h:[110,22],n:[112,38],p:[114,96],lk:[150,100],lf:[152,134],rk:[146,102],rf:[146,134]},'body')+pillow(130,70,15,13)+fig({h:[110,22],n:[112,38],p:[114,96],le:[140,58],lh:[124,74],re:[136,62],rh:[122,80]})+`<path d="M128 18q8 2 12-4M130 26q10 2 16-2" ${S(2.5,'var(--blue)')}/>`,true),
+ liftbox:svg(floor+fig({h:[150,52],n:[138,62],p:[100,90],lk:[118,110],lf:[112,133],rk:[110,112],rf:[102,133],le:[150,84],lh:[154,104],re:[144,86],rh:[148,106]},'body')+`<rect x="138" y="104" width="44" height="30" rx="3" fill="${P}"/>`,false),
+ wound:svg(`<path d="M70 20q50-12 100 0l8 112H62z" fill="var(--body)"/><path d="M120 34v14" ${S(3,'var(--fig2)')}/>`+[[120,64],[86,104],[150,108]].map(([x,y])=>`<rect x="${x-11}" y="${y-7}" width="22" height="14" rx="3" fill="#fff" stroke="var(--hl)" stroke-width="2.5"/>`).join('')+`<path d="M190 60c-8 12-8 18 0 18s8-6 0-18z" fill="#7cc4f2"/><path d="M178 56l24 26" ${S(3,'var(--red)')}/>`,true),
+ elevate:svg(bed()+pillow(184,92,30,9)+pillow(186,80,26,8)+fig(sup({lk:[160,82],lf:[202,68],rk:[160,95],rf:[198,95]}),'leg')+`<path d="M58 70H204" stroke-dasharray="4 5" ${S(2,'var(--blue)')}/>`,true),
+ toes:svg(`<rect x="22" y="58" width="128" height="40" rx="12" fill="${P}"/><path d="M40 58v40M70 58v40M100 58v40" ${S(2,'var(--bg)')} opacity=".5"/><path d="M146 60Q172 60 196 76L210 82Q218 88 210 96H146Z" fill="var(--body)" stroke="var(--fig2)" stroke-width="2"/>`+[0,1,2,3].map(i=>`<circle cx="${212-i*2}" cy="${84+i*4}" r="4.5" fill="var(--hl)"/>`).join('')+arc(206,88,26,-70,70)+`<text x="22" y="124" font-size="13" fill="var(--mut)" font-family="inherit">Bó bột / nẹp</text>`,true),
+ nosmoke:svg(`<rect x="62" y="68" width="100" height="16" rx="3" fill="${P}"/><rect x="162" y="68" width="18" height="16" fill="var(--hl)"/><path d="M186 60q8-10 0-20q-6-10 2-18" ${S(3,P)}/><circle cx="120" cy="75" r="56" ${S(9,'var(--red)')}/><path d="M80 115L160 35" ${S(9,'var(--red)')}/>`,false),
+};
+
+/* food pictures */
+const plate=(x,y,rx=60)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*.32}" fill="var(--bg)" stroke="${P}" stroke-width="3"/>`;
+const fish=(x,y)=>`<path d="M${x-30} ${y}q30-22 56 0q-26 22-56 0z" fill="#e9a66b"/><path d="M${x+24} ${y}l14-10v20z" fill="#e9a66b"/><circle cx="${x-18}" cy="${y-3}" r="2.5" fill="#14283c"/>`;
+const egg=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="20" ry="13" fill="#fff" stroke="${P}" stroke-width="2"/><circle cx="${x+2}" cy="${y}" r="7" fill="#f5b82e"/>`;
+const tofu=(x,y)=>`<rect x="${x}" y="${y}" width="26" height="20" rx="3" fill="#f3e3b5" stroke="#d8c48f" stroke-width="2"/>`;
+const glass=(x,y,c='#fff',h=60)=>`<path d="M${x} ${y}h36l-5 ${h}h-26z" fill="${c}" stroke="${P}" stroke-width="3" stroke-linejoin="round"/>`;
+const leaf=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="16" ry="8" transform="rotate(${r} ${x} ${y})" fill="#3f9b4c"/>`;
+const bowl=(x,y,w=46,fill='var(--bg)')=>`<path d="M${x-w} ${y}h${2*w}q-6 ${w*.8}-${w} ${w*.8}t-${w}-${w*.8}z" fill="${fill}" stroke="${P}" stroke-width="3" stroke-linejoin="round"/>`;
+const steam=(x,y)=>`<path d="M${x} ${y}q-6-8 0-16t0-16M${x+16} ${y}q-6-8 0-16t0-16M${x-16} ${y}q-6-8 0-16t0-16" ${S(2.5,P)}/>`;
+const orange=(x,y,r=20)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f39a1e"/><circle cx="${x}" cy="${y}" r="${r-5}" fill="#ffc062"/><path d="M${x} ${y-r+5}V${y+r-5}M${x-r+5} ${y}H${x+r-5}M${x-11} ${y-11}l22 22M${x+11} ${y-11}l-22 22" ${S(1.5,'#f39a1e')}/>`;
+const label=(x,y,t)=>`<text x="${x}" y="${y}" font-size="13" font-weight="600" fill="var(--mut)" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif">${t}</text>`;
+Object.assign(D,{
+ protein:svg(plate(120,104,82)+fish(84,96)+egg(150,92)+tofu(172,98)+label(120,138,'Cá · trứng · thịt nạc · đậu phụ'),true),
+ milk:svg(glass(70,40,'#fff',70)+`<path d="M74 52h28" ${S(2,P)}/><path d="M120 50l14-14h26l14 14v60h-54z" fill="#e8f1fb" stroke="${P}" stroke-width="3" stroke-linejoin="round"/><rect x="128" y="66" width="38" height="20" rx="3" fill="var(--blue)"/>`+bowl(196,80,24)+label(120,138,'Sữa · sữa chua · tôm cá nhỏ'),true),
+ veg:svg(bowl(120,78,60)+leaf(92,72,-20)+leaf(112,66,10)+leaf(136,70,-15)+leaf(152,74,25)+leaf(104,78,30)+leaf(128,78,-35)+label(120,138,'Rau xanh nhiều bữa'),true),
+ fruit:svg(orange(84,78,24)+`<circle cx="140" cy="78" r="22" fill="#9ccc65"/><circle cx="140" cy="78" r="15" fill="#f7a6a0"/><circle cx="140" cy="78" r="4" fill="#fff"/>`+orange(186,82,18)+label(120,138,'Cam · ổi · bưởi · kiwi'),true),
+ water:svg(glass(74,40,'#bfe3fa',70)+glass(122,40,'#bfe3fa',70)+`<rect x="170" y="30" width="26" height="80" rx="8" fill="#bfe3fa" stroke="${P}" stroke-width="3"/><rect x="176" y="20" width="14" height="10" rx="2" fill="${P}"/>`+label(120,138,'1,5–2 lít nước mỗi ngày'),true),
+ porridge:svg(glass(32,52,'#bfe3fa',46)+arrow(76,78,92,78,'var(--mut)')+bowl(124,70,26,'#fff')+arrow(156,78,172,78,'var(--mut)')+bowl(204,70,26,'#f6ecd2')+steam(204,60)+label(120,138,'Nước → súp → cháo → cơm'),true),
+ small:svg([60,120,180].map(x=>bowl(x,74,26,'#f6ecd2')).join('')+label(120,138,'5–6 bữa nhỏ mỗi ngày'),true),
+ onehand:svg(bowl(110,70,52,'var(--bg)')+[0,1,2,3,4,5].map(i=>`<rect x="${78+i*11}" y="${58+(i%2)*6}" width="10" height="10" rx="2" fill="${i%2?'#e9a66b':'#3f9b4c'}"/>`).join('')+`<path d="M170 46l30-24" ${S(6,P)}/><ellipse cx="166" cy="50" rx="10" ry="6" transform="rotate(-38 166 50)" fill="${P}"/>`+label(120,138,'Cắt nhỏ sẵn, xúc bằng thìa'),true),
+ sun:svg(`<circle cx="84" cy="66" r="24" fill="#f5b82e"/>`+[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<path d="M${84+32*Math.cos(r)} ${66+32*Math.sin(r)}L${84+42*Math.cos(r)} ${66+42*Math.sin(r)}" ${S(4,'#f5b82e')}/>`}).join('')+fish(170,64)+egg(170,96)+label(120,138,'Nắng sáng nhẹ · cá · trứng'),true),
+ scale:svg(`<rect x="70" y="40" width="100" height="80" rx="18" fill="var(--bg)" stroke="${P}" stroke-width="4"/><path d="M96 66a24 24 0 0 1 48 0" ${S(4,'var(--blue)')}/><path d="M120 66l10-14" ${S(3,'var(--hl)')}/>`+label(120,138,'Giữ cân nặng hợp lý'),true),
+ alcohol:svg(`<path d="M80 30h14v18q10 8 10 22v50h-34V70q0-14 10-22z" fill="#a86b32"/><rect x="74" y="78" width="26" height="18" fill="#f3e3b5"/><path d="M130 64h56l-8 56h-40z" fill="#d9472b"/>`+[0,1,2,3].map(i=>`<rect x="${140+i*10}" y="${40+(i%2)*8}" width="7" height="34" rx="2" fill="#f5c84a"/>`).join('')+label(120,138,'Rượu bia · đồ chiên rán'),false),
+ soda:svg(`<rect x="70" y="38" width="44" height="80" rx="8" fill="#d9472b"/><rect x="74" y="34" width="36" height="6" rx="3" fill="${P}"/><path d="M80 70h24" ${S(4,'#fff')}/><path d="M150 50q30 4 34 40q2 20-8 26q-6-24-26-40q-8-8 0-26z" fill="#c8371d"/><path d="M150 50q-4-12 6-16" ${S(4,'#3f9b4c')}/>`+label(120,138,'Nước có ga · đồ cay nóng'),false),
+ myth:svg(egg(70,84)+`<path d="M110 90q0-26 26-26q18 0 18 16q0 18-22 22l-10 14q-6 4-10-2z" fill="#e9a66b"/><rect x="104" y="100" width="14" height="6" rx="3" fill="#fff" transform="rotate(40 111 103)"/>`+leaf(178,72,-30)+leaf(186,86,20)+leaf(172,96,-10)+`<path d="M170 110L192 60" ${S(3,'#3f9b4c')}/>`+label(120,138,'Trứng · thịt gà · rau muống'),true),
+});
+/* danger icons 52x52 */
+const I={
+ fever:`<svg viewBox="0 0 52 52"><rect x="21" y="6" width="10" height="30" rx="5" fill="none" stroke="var(--red)" stroke-width="3"/><circle cx="26" cy="40" r="7" fill="var(--red)"/><path d="M26 38V18" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/></svg>`,
+ wound:`<svg viewBox="0 0 52 52"><rect x="8" y="18" width="36" height="16" rx="4" fill="none" stroke="var(--red)" stroke-width="3"/><path d="M14 26h24" stroke="var(--red)" stroke-width="2" stroke-dasharray="3 3"/><path d="M26 36c-5 7-5 11 0 11s5-4 0-11z" fill="var(--red)"/></svg>`,
+ calf:`<svg viewBox="0 0 52 52"><path d="M20 4v20q-4 10 0 20h10q4-10 0-20V4" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/><ellipse cx="25" cy="30" rx="9" ry="8" fill="var(--red)" opacity=".5"/><path d="M30 46h10" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></svg>`,
+ breath:`<svg viewBox="0 0 52 52"><path d="M24 10v14q-10 2-14 14q-2 8 6 8 8 0 8-10zM28 10v14q10 2 14 14q2 8-6 8-8 0-8-10z" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/><path d="M32 4l-6 8h6l-6 8" stroke="var(--red)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+ pain:`<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="20" fill="none" stroke="var(--red)" stroke-width="3"/><path d="M24 12l-6 14h10l-6 14" stroke="var(--red)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ numb:`<svg viewBox="0 0 52 52"><path d="M14 44V22q0-4 4-4t4 4V10q0-4 4-4t4 4v8q0-4 4-4t4 4v26z" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/><path d="M6 30h6M6 22h4M6 38h4" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+ belly:`<svg viewBox="0 0 52 52"><path d="M10 8q16-4 32 0l4 38H6z" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/><path d="M20 22l8 6-8 6 8 6" stroke="var(--red)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ bone:`<svg viewBox="0 0 52 52"><path d="M10 16a5 5 0 1 1 6-6l20 20a5 5 0 1 1 6 6 5 5 0 1 1-6 6L16 22a5 5 0 1 1-6-6z" fill="none" stroke="var(--red)" stroke-width="3"/><path d="M22 34l8-16" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></svg>`,
+};
+
+/* ---------- content ---------- */
+const PROCS=[
+{id:'thay-khop-hang',name:'Thay khớp háng',spot:[128,152],
+ intro:'Thay khớp háng bị hư bằng khớp nhân tạo, giúp giảm đau và đi lại tốt hơn.',
+ truoc:['Mang theo toàn bộ thuốc đang dùng. Báo bác sĩ nếu đang dùng thuốc chống đông, aspirin, thuốc tiểu đường, huyết áp. Không tự ý ngừng thuốc.',
+  'Điều trị dứt điểm các ổ nhiễm trùng trước mổ: sâu răng, viêm đường tiết niệu, mụn nhọt ngoài da.',
+  'Nhịn ăn, uống đúng giờ bác sĩ gây mê dặn (thường nhịn ăn ít nhất 6 giờ trước mổ).',
+  'Chuẩn bị nhà: ghế có tay vịn và đủ cao, bệ vệ sinh nâng cao, dọn thảm và vật cản lối đi, để đồ dùng hằng ngày trong tầm tay.',
+  'Tập trước cách đi với khung tập đi hoặc nạng.'],
+ sau:['Dùng thuốc chống đông, giảm đau, kháng sinh đúng đơn; không tự ý bỏ thuốc.',
+  'Giữ vết mổ khô, sạch; thay băng theo hẹn; không tự bôi thuốc hay đắp lá lên vết mổ. Cắt chỉ hoặc tháo ghim khoảng 10–14 ngày sau mổ.',
+  'Phòng trật khớp trong 6–12 tuần đầu: không gập háng quá vuông góc, không bắt chéo chân, không xoay mũi chân bên mổ vào trong. Bác sĩ sẽ dặn thêm tuỳ đường mổ.',
+  'Không lái xe cho đến khi bác sĩ cho phép (thường sau khoảng 6 tuần).',
+  'Báo nha sĩ và các bác sĩ khác rằng mình có khớp nhân tạo trước khi nhổ răng hay làm thủ thuật.'],
+ dd:['Ăn đủ chất đạm mỗi bữa (thịt nạc, cá, trứng, sữa, đậu phụ) để vết mổ mau liền và giữ khối cơ.',
+  'Ăn nhiều rau xanh, hoa quả, uống đủ nước (khoảng 1,5–2 lít mỗi ngày, trừ khi bị bệnh tim, thận phải hạn chế nước) để phòng táo bón do nằm nhiều và dùng thuốc giảm đau.',
+  'Bổ sung canxi và vitamin D: sữa, sữa chua, tôm cá nhỏ ăn cả xương; phơi nắng sáng nhẹ.',
+  'Giữ cân nặng hợp lý để giảm tải cho khớp nhân tạo.',
+  'Người bệnh tiểu đường: kiểm soát tốt đường huyết để giảm nguy cơ nhiễm trùng vết mổ.',
+  'Nếu dùng thuốc chống đông loại kháng vitamin K (như warfarin), giữ lượng rau xanh mỗi ngày ổn định và hỏi bác sĩ trước khi dùng thực phẩm chức năng.',
+  'Hạn chế rượu bia.'],
+ ddc:[['protein',1,'Đủ chất đạm','Có thịt, cá, trứng, sữa hoặc đậu trong mỗi bữa chính.'],['veg',1,'Nhiều rau xanh','Giúp phòng táo bón khi ít vận động.'],['water',1,'Uống đủ nước','Chia đều trong ngày, không đợi khát mới uống.'],['scale',1,'Giữ cân nặng hợp lý','Mỗi kg thừa đều làm khớp háng chịu thêm lực khi đi lại.'],['alcohol',0,'Hạn chế rượu bia, đồ chiên rán','Rượu bia dễ gây té ngã và tương tác với thuốc.']],
+ tap:[['ankle',1,'Gập duỗi cổ chân','Nằm, gập và duỗi cổ chân liên tục 10–20 lần mỗi giờ khi thức, giúp phòng cục máu đông.'],
+  ['walker',1,'Đi với khung tập đi','Đẩy khung lên trước, bước chân bên mổ trước rồi đến chân lành. Tì chân theo mức bác sĩ cho phép.'],
+  ['highchair',1,'Ngồi ghế cao, có tay vịn','Hông luôn cao hơn đầu gối. Chống tay vào tay vịn khi đứng lên, ngồi xuống.'],
+  ['sidepillow',1,'Kẹp gối giữa hai chân khi nằm nghiêng','Giữ chân bên mổ không khép vào trong, tránh trật khớp khi ngủ.'],
+  ['deepbend',0,'Không cúi gập người, ngồi ghế thấp','Không ngồi ghế thấp, ghế sofa lún; không cúi nhặt đồ dưới đất. Dùng que gắp đồ.'],
+  ['cross',0,'Không bắt chéo chân','Không vắt chân, bắt chéo chân khi ngồi, đứng hoặc nằm.']],
+ nguy:[['fever','Sốt trên 38°C, ớn lạnh.'],['wound','Vết mổ sưng, nóng, đỏ, chảy dịch hoặc mủ.'],['calf','Bắp chân sưng, đau, căng cứng.'],['breath','Khó thở, đau ngực đột ngột — gọi 115 ngay.'],['pain','Đau háng dữ dội đột ngột, chân bên mổ ngắn lại hoặc xoay lệch, không đi được (nghi trật khớp).']],
+ kham:['2 tuần','6 tuần','3 tháng','6 tháng','1 năm','Mỗi năm 1 lần']},
+{id:'mo-acl',name:'Tái tạo dây chằng chéo trước (mổ ACL)',spot:[92,222],
+ intro:'Mổ nội soi thay dây chằng chéo trước bị đứt ở khớp gối bằng mảnh ghép gân, giúp gối vững trở lại.',
+ truoc:['Tập cho gối hết sưng, duỗi thẳng được hoàn toàn và gập tốt trước khi mổ; tập gồng cơ đùi hằng ngày.',
+  'Báo thuốc đang dùng, dị ứng thuốc, bệnh mạn tính. Nhịn ăn, uống theo hướng dẫn của bác sĩ gây mê.',
+  'Chuẩn bị nạng, nẹp gối (nếu được chỉ định) và túi chườm lạnh.',
+  'Sắp xếp người đưa đón và hỗ trợ sinh hoạt trong 1–2 tuần đầu.'],
+ sau:['Chườm lạnh 15–20 phút mỗi lần, nhiều lần trong ngày; lót khăn, không đặt đá trực tiếp lên da.',
+  'Kê cao chân, kê dưới gót để gối duỗi thẳng; không kê gối dưới khoeo chân.',
+  'Mang nẹp và đi nạng theo chỉ định; tăng dần mức tì chân theo hướng dẫn.',
+  'Giữ vết mổ khô, sạch; cắt chỉ khoảng 10–14 ngày sau mổ.',
+  'Tập phục hồi chức năng là phần quyết định kết quả: làm đúng chương trình của bác sĩ và kỹ thuật viên. Ưu tiên duỗi thẳng gối hoàn toàn sớm, gập gối tăng dần.',
+  'Chạy nhẹ thường sau khoảng 3–4 tháng; chơi lại thể thao đối kháng thường sau ít nhất 9 tháng, khi bác sĩ đánh giá đủ điều kiện.'],
+ dd:['Ăn đủ chất đạm để phục hồi gân, cơ đùi: thịt nạc, cá, trứng, sữa, đậu.',
+  'Ăn nhiều hoa quả giàu vitamin C (cam, ổi, bưởi, kiwi), hỗ trợ cơ thể tạo mô gân mới.',
+  'Trong thời gian ít vận động, giảm đồ ngọt, nước ngọt, đồ chiên rán để tránh tăng cân, giúp tập phục hồi dễ hơn.',
+  'Ăn rau xanh, uống đủ nước để phòng táo bón.',
+  'Hạn chế rượu bia; không hút thuốc lá vì làm chậm liền gân, xương.'],
+ ddc:[['protein',1,'Đủ chất đạm','Nguyên liệu để cơ thể phục hồi gân ghép và cơ đùi.'],['fruit',1,'Hoa quả giàu vitamin C','Ăn 2–3 phần hoa quả mỗi ngày.'],['scale',1,'Tránh tăng cân','Tăng cân làm gối chịu tải nhiều hơn khi tập.'],['alcohol',0,'Hạn chế rượu bia, đồ chiên rán','Dễ tăng cân, rượu bia làm tăng nguy cơ té ngã khi đi nạng.']],
+ tap:[['quad',1,'Gồng cơ đùi','Nằm duỗi thẳng, ép mặt sau gối xuống giường, giữ 5–10 giây rồi thả. Làm 10–20 lần, nhiều lượt mỗi ngày.'],
+  ['slr',1,'Nâng chân thẳng','Gồng cơ đùi, giữ gối thẳng, nâng chân lên khoảng 30–40 cm, giữ 5 giây rồi hạ chậm.'],
+  ['ice',1,'Chườm lạnh và kê cao chân','Giảm sưng đau, nhất là trong 2 tuần đầu và sau mỗi buổi tập.'],
+  ['kneepillow',0,'Không kê gối dưới khoeo','Kê gối dưới khoeo dễ làm gối bị co, mất duỗi thẳng — rất khó tập lại.'],
+  ['crutch',1,'Đi nạng đúng cách','Nạng cách nách 2–3 ngón tay, tì lực vào bàn tay. Tì chân bên mổ theo mức được cho phép.'],
+  ['ankle',1,'Gập duỗi cổ chân','Giúp máu lưu thông, phòng cục máu đông ở bắp chân.']],
+ nguy:[['fever','Sốt trên 38°C.'],['wound','Gối sưng, nóng, đỏ tăng dần; vết mổ chảy dịch hoặc mủ.'],['calf','Bắp chân sưng, đau, căng.'],['numb','Bàn chân tê bì, lạnh, tím hoặc nhợt.'],['breath','Khó thở, đau ngực đột ngột — gọi 115 ngay.']],
+ kham:['10–14 ngày','6 tuần','3 tháng','6 tháng','9 tháng']},
+{id:'chop-xoay',name:'Khâu chóp xoay vai',spot:[142,74],
+ intro:'Mổ nội soi khâu lại gân chóp xoay bị rách và gắn gân vào xương cánh tay.',
+ truoc:['Báo thuốc đang dùng, dị ứng thuốc, bệnh mạn tính. Nhịn ăn, uống theo hướng dẫn của bác sĩ gây mê.',
+  'Chuẩn bị áo rộng cài cúc phía trước và đai treo tay (nếu được dặn mua trước).',
+  'Tập trước việc dùng tay lành để ăn uống, đánh răng, vệ sinh cá nhân.',
+  'Chuẩn bị chỗ ngủ tư thế nửa ngồi: ghế tựa hoặc nhiều gối chèn sau lưng.'],
+ sau:['Đeo đai treo tay liên tục, kể cả khi ngủ, thường trong 4–6 tuần. Chỉ tháo khi tập hoặc vệ sinh theo hướng dẫn.',
+  'Không tự nâng tay bên mổ, không chống tay, không xách hay đẩy vật trong thời gian bác sĩ dặn.',
+  'Ngủ tư thế nửa ngồi, kê một gối nhỏ dưới khuỷu tay bên mổ.',
+  'Chườm lạnh 15–20 phút mỗi lần, nhiều lần mỗi ngày, có lót khăn.',
+  'Mặc áo: luồn tay bên mổ vào trước. Cởi áo: rút tay bên lành ra trước.',
+  'Phục hồi theo giai đoạn: tập thụ động (người khác hoặc tay lành giúp), sau đó tự tập chủ động (thường sau khoảng 6 tuần), rồi tập tăng sức mạnh (khoảng sau 3 tháng). Hồi phục hoàn toàn thường mất 6–12 tháng.'],
+ dd:['Ăn đủ chất đạm và hoa quả giàu vitamin C để gân khâu mau liền.',
+  'Chuẩn bị sẵn đồ ăn cắt nhỏ, mềm, dễ xúc bằng thìa để ăn được bằng một tay trong thời gian đeo đai.',
+  'Ăn rau xanh, uống đủ nước để phòng táo bón do dùng thuốc giảm đau.',
+  'Người bệnh tiểu đường: kiểm soát tốt đường huyết.',
+  'Không hút thuốc lá: thuốc lá làm giảm máu nuôi gân, tăng nguy cơ rách lại.'],
+ ddc:[['onehand',1,'Đồ ăn dễ ăn bằng một tay','Cắt nhỏ sẵn, ăn bằng thìa, đặt bát trên bàn có lót chống trượt.'],['protein',1,'Đủ chất đạm','Giúp gân khâu liền chắc.'],['fruit',1,'Hoa quả giàu vitamin C','Cam, ổi, bưởi, kiwi.'],['nosmoke',0,'Không hút thuốc lá','Gân chậm liền, dễ rách lại sau khâu.']],
+ tap:[['sling',1,'Đeo đai treo tay đúng','Khuỷu tay gập vuông, cẳng tay đặt ngang bụng, vai thả lỏng không nhún lên.'],
+  ['recline',1,'Ngủ tư thế nửa ngồi','Lưng tựa cao, kê gối nhỏ dưới khuỷu tay bên mổ; vẫn đeo đai khi ngủ.'],
+  ['handball',1,'Tập bàn tay, cổ tay, khuỷu tay','Bóp mềm quả bóng, xoay cổ tay, gập duỗi khuỷu nhiều lần mỗi ngày để tay không bị cứng và sưng.'],
+  ['liftbag',0,'Không xách đồ, không tự nâng tay','Không xách túi, không với lấy đồ trên cao, không chống tay bên mổ khi đứng dậy.']],
+ nguy:[['fever','Sốt trên 38°C.'],['wound','Vết mổ sưng, nóng, đỏ, chảy dịch hoặc mủ.'],['numb','Các ngón tay tê bì, lạnh, tím hoặc nhợt.'],['pain','Đau tăng dữ dội, không giảm khi dùng thuốc giảm đau.'],['breath','Khó thở, đau ngực đột ngột — gọi 115 ngay.']],
+ kham:['7–14 ngày','6 tuần','3 tháng','6 tháng']},
+{id:'ruot-thua',name:'Cắt ruột thừa',spot:[96,132],
+ intro:'Cắt bỏ ruột thừa bị viêm, thường bằng phẫu thuật nội soi qua vài lỗ nhỏ trên bụng.',
+ truoc:['Nhịn ăn, uống hoàn toàn từ khi nghi viêm ruột thừa cho đến khi bác sĩ cho phép.',
+  'Không tự ý uống thuốc giảm đau, kháng sinh; không chườm nóng hay xoa bóp bụng.',
+  'Báo bác sĩ thuốc đang dùng, dị ứng thuốc; với phụ nữ, báo nếu có thể đang mang thai.'],
+ sau:['Ngồi dậy và đi lại nhẹ nhàng sớm theo hướng dẫn, giúp ruột hoạt động lại và phòng biến chứng.',
+  'Ăn uống: bắt đầu bằng nước, sữa, cháo theo hướng dẫn; sau đó ăn mềm, dễ tiêu, nhiều rau; uống đủ nước, tránh táo bón.',
+  'Giữ vết mổ khô, sạch; cắt chỉ khoảng 7–10 ngày (nếu không dùng chỉ tự tiêu).',
+  'Không mang vác nặng, không tập gắng sức trong khoảng 2–4 tuần với mổ nội soi; mổ mở cần lâu hơn, theo bác sĩ dặn.',
+  'Khi ho, hắt hơi: ôm gối hoặc lấy tay đỡ nhẹ lên bụng.',
+  'Uống hết kháng sinh nếu được kê đơn.'],
+ dd:['Khi được phép ăn: bắt đầu bằng nước, sau đó sữa, súp, cháo loãng; khi đã trung tiện, ăn tăng dần cháo đặc, cơm mềm rồi ăn bình thường trong vài ngày.',
+  'Chia thành nhiều bữa nhỏ, ăn chậm, nhai kỹ.',
+  'Trong 1–2 tuần đầu, tránh đồ nhiều dầu mỡ, cay nóng, nước có ga, rượu bia.',
+  'Ăn nhiều rau xanh, hoa quả, uống đủ nước để phòng táo bón, tránh phải rặn mạnh.',
+  'Ăn đủ chất đạm (thịt nạc, cá, trứng, sữa) để vết mổ mau liền.',
+  'Không cần kiêng trứng, thịt gà, rau muống: chưa có bằng chứng các món này làm sẹo xấu. Kiêng khem quá mức làm thiếu chất, vết mổ chậm liền.'],
+ ddc:[['porridge',1,'Ăn từ lỏng đến đặc','Đi từ nước, sữa, súp sang cháo rồi cơm mềm theo hướng dẫn.'],['small',1,'Nhiều bữa nhỏ','Ăn chậm, nhai kỹ, không ăn quá no.'],['veg',1,'Rau xanh và đủ nước','Phòng táo bón, tránh rặn làm đau vết mổ.'],['myth',2,'Ăn uống bình thường','Trứng, thịt gà, rau muống ăn bình thường được, không làm sẹo xấu.'],['soda',0,'Tránh đồ cay, nước có ga, rượu bia','Trong 1–2 tuần đầu sau mổ.']],
+ tap:[['walk',1,'Đi lại sớm','Đi lại nhẹ nhàng trong phòng ngay khi được phép, tăng dần quãng đường mỗi ngày.'],
+  ['cough',1,'Ôm gối khi ho','Ôm chặt một chiếc gối vào bụng khi ho, hắt hơi hoặc ngồi dậy để đỡ đau vết mổ.'],
+  ['wound',1,'Giữ vết mổ khô, sạch','Không để nước bẩn vào vết mổ; thay băng theo hẹn hoặc khi băng thấm ướt.'],
+  ['liftbox',0,'Không mang vác nặng','Không bê, xách vật nặng trong thời gian bác sĩ dặn.']],
+ nguy:[['fever','Sốt trên 38°C.'],['belly','Đau bụng tăng dần, bụng chướng, nôn nhiều, không trung tiện được.'],['wound','Vết mổ sưng, nóng, đỏ, chảy mủ.'],['pain','Đi ngoài phân đen hoặc lẫn máu.']],
+ kham:['7–10 ngày','Theo giấy hẹn']},
+{id:'ket-hop-xuong',name:'Kết hợp xương chi',spot:[128,252],
+ intro:'Nắn chỉnh và cố định xương gãy ở tay, chân bằng nẹp vít, đinh nội tuỷ hoặc khung cố định để xương liền đúng vị trí.',
+ truoc:['Giữ nguyên nẹp, máng bột tạm thời; kê cao chi gãy. Không tự nắn bóp, không đắp lá thuốc.',
+  'Nhịn ăn, uống theo hướng dẫn của bác sĩ gây mê; báo thuốc đang dùng, dị ứng, bệnh mạn tính.',
+  'Báo ngay nhân viên y tế nếu chi gãy đau tăng, tê bì, ngón lạnh hoặc tím.'],
+ sau:['Kê cao chi mổ cao hơn tim trong những ngày đầu để giảm sưng.',
+  'Cử động ngón tay, ngón chân và các khớp không bị cố định nhiều lần mỗi ngày.',
+  'Không tì chân hoặc chống tay bên mổ cho đến khi bác sĩ cho phép; mức tì đè tuỳ loại gãy và cách cố định.',
+  'Giữ vết mổ khô, sạch; cắt chỉ khoảng 10–14 ngày sau mổ.',
+  'Không hút thuốc lá: hút thuốc làm xương chậm liền.',
+  'Ăn đủ chất đạm, sữa, rau xanh, hoa quả.',
+  'Chụp X-quang kiểm tra theo hẹn. Việc tháo nẹp vít (nếu cần) do bác sĩ quyết định, thường sau khi xương đã liền chắc.'],
+ dd:['Ăn đủ chất đạm (thịt nạc, cá, trứng, sữa, đậu): đạm là nguyên liệu chính để tạo can xương.',
+  'Bổ sung canxi: sữa, sữa chua, phô mai, tôm cua, cá nhỏ ăn cả xương, đậu phụ, rau lá xanh đậm.',
+  'Vitamin D giúp hấp thu canxi: phơi nắng sáng nhẹ, ăn cá, trứng. Chỉ dùng thêm thuốc bổ khi bác sĩ kê.',
+  'Nước hầm xương có rất ít canxi và nhiều mỡ, không thay được sữa và các thực phẩm giàu canxi.',
+  'Ăn rau xanh, hoa quả, uống đủ nước để phòng táo bón khi phải nằm nhiều.',
+  'Không hút thuốc lá; hạn chế rượu bia, nước ngọt có ga và cà phê đặc.'],
+ ddc:[['milk',1,'Thực phẩm giàu canxi','Mỗi ngày 2–3 cốc sữa hoặc hộp sữa chua, kèm tôm cá nhỏ, đậu phụ.'],['protein',1,'Đủ chất đạm','Nguyên liệu để xương liền.'],['sun',1,'Vitamin D','Phơi nắng sáng nhẹ 15–20 phút, ăn cá, trứng.'],['veg',1,'Rau xanh, đủ nước','Phòng táo bón khi nằm lâu.'],['soda',0,'Hạn chế nước có ga, rượu bia','Rượu bia làm chậm liền xương và dễ té ngã.']],
+ tap:[['elevate',1,'Kê cao chi mổ','Kê chi mổ trên gối, cao hơn mức tim, đặc biệt trong 3–5 ngày đầu.'],
+  ['toes',1,'Cử động ngón chân, ngón tay','Gập duỗi các ngón 10–20 lần mỗi giờ khi thức, giúp giảm sưng và phòng cứng khớp.'],
+  ['crutch',1,'Đi nạng, chưa tì chân mổ','Giữ chân bên mổ không chạm đất cho đến khi bác sĩ cho phép tì chân.'],
+  ['nosmoke',0,'Không hút thuốc lá','Thuốc lá làm giảm máu nuôi xương, dễ chậm liền hoặc không liền xương.']],
+ nguy:[['pain','Đau tăng dữ dội, không giảm khi dùng thuốc giảm đau, chi căng cứng — đến viện ngay.'],['numb','Ngón tay, ngón chân tê bì, lạnh, tím hoặc nhợt, không cử động được.'],['fever','Sốt; vết mổ chảy dịch hoặc mủ.'],['calf','Bắp chân sưng đau; khó thở, đau ngực đột ngột — gọi 115.'],['bone','Chi biến dạng, cong lệch hoặc nghe tiếng lục cục ở chỗ gãy.']],
+ kham:['2 tuần','4–6 tuần','Mỗi 4–6 tuần đến khi liền xương']},
+];
+
+/* ---------- body map ---------- */
+function body(sel,small){
+  const limb=(d,w=24)=>`<path d="${d}" ${S(w,'var(--body)')}/>`;
+  let s=`<svg viewBox="0 0 220 300" role="img" aria-label="Sơ đồ cơ thể">`;
+  s+=`<circle cx="110" cy="32" r="20" fill="var(--body)"/>`;
+  s+=limb('M84 70L64 130L56 184',20)+limb('M136 70L156 130L164 184',20);
+  s+=`<path d="M80 60Q110 52 140 60L144 104Q140 140 136 156H84Q80 140 76 104Z" fill="var(--body)"/>`;
+  s+=limb('M96 150L92 222L90 284')+limb('M124 150L128 222L130 284');
+  for(const p of PROCS){
+    if(sel&&p.id!==sel) continue;
+    const [x,y]=p.spot;
+    s+=`<g class="hot" data-go="${p.id}"><circle class="ring" cx="${x}" cy="${y}" r="11" fill="var(--hl)"/><circle cx="${x}" cy="${y}" r="${small?13:11}" fill="var(--hl)" stroke="#fff" stroke-width="3"/>${small?'':`<title>${p.name}</title>`}</g>`;
+  }
+  return s+'</svg>';
+}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mini={'thay-khop-hang':'highchair','mo-acl':'slr','chop-xoay':'sling','ruot-thua':'wound','ket-hop-xuong':'elevate'};
+
+function home(){
+  return `<div class="band wrap"><div class="hero">
+   <div class="map">${body()}</div>
+   <div><h1>Hướng dẫn người bệnh trước và sau phẫu thuật</h1>
+   <p class="lead">Chọn loại phẫu thuật của bạn, hoặc chạm vào chấm cam trên hình, để xem cần chuẩn bị gì, chăm sóc ra sao và khi nào phải quay lại viện.</p>
+   <div class="list">${PROCS.map(p=>`<a class="card" href="#${p.id}"><span class="ic">${D[mini[p.id]].replace(/<circle cx="218"[\s\S]*<\/svg>$/,'</svg>').replace('<svg ','<svg width="52" height="34" ')}</span><span><h3>${p.name}</h3><p>${p.intro}</p></span><span class="chev">›</span></a>`).join('')}</div>
+   </div></div></div>`;
+}
+const cards=a=>a.map(([k,ok,t,d])=>`<div class="exc ${ok?'':'no'}"><div class="pic">${D[k]}</div><div class="txt"><span class="tag">${ok===2?'Không cần kiêng':ok?'Nên làm':'Không nên'}</span><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+function page(p){
+  const li=a=>`<ul class="steps">${a.map(t=>`<li><span>${t}</span></li>`).join('')}</ul>`;
+  return `<div style="background:var(--band);color:#fff"><div class="band wrap phero">
+     <div><a class="back" href="#trang-chu">‹ Tất cả hướng dẫn</a><h1 style="margin-top:6px">${p.name}</h1><p class="lead">${p.intro}</p></div>
+     <div class="map">${body(p.id,1)}</div></div></div>
+   <nav class="chips" aria-label="Mục lục"><div class="scroll"><a href="#${p.id}" data-s="truoc">Trước mổ</a><a href="#${p.id}" data-s="sau">Sau mổ</a><a href="#${p.id}" data-s="dd">Dinh dưỡng</a><a href="#${p.id}" data-s="tap">Tư thế &amp; bài tập</a><a class="dang" href="#${p.id}" data-s="nguy">Dấu hiệu nguy hiểm</a><a href="#${p.id}" data-s="kham">Tái khám</a></div></nav>
+   <section class="sec" id="s-truoc"><div class="band wrap"><h2>Trước khi mổ</h2>${li(p.truoc)}</div></section>
+   <section class="sec" id="s-sau"><div class="band wrap"><h2>Sau khi mổ</h2>${li(p.sau)}</div></section>
+   <section class="sec" id="s-dd"><div class="band wrap"><h2>Dinh dưỡng</h2><p class="lead" style="margin-bottom:18px">Ăn đúng giúp vết mổ mau liền, phục hồi nhanh. Người có bệnh tiểu đường, thận, tim mạch cần theo chế độ ăn riêng bác sĩ dặn.</p>
+     <div class="ex" style="margin-bottom:22px">${cards(p.ddc)}</div>${li(p.dd)}</div></section>
+   <section class="sec" id="s-tap"><div class="band wrap"><h2>Tư thế và bài tập</h2><p class="lead" style="margin-bottom:18px">Dấu xanh: nên làm. Dấu đỏ: không được làm. Phần màu cam là vùng được mổ.</p>
+     <div class="ex">${cards(p.tap)}</div></div></section>
+   <section class="sec" id="s-nguy"><div class="band wrap"><div class="danger"><h2>Đến viện ngay nếu có</h2><ul class="dl">${p.nguy.map(([i,t])=>`<li>${I[i]}<span>${t}</span></li>`).join('')}</ul><p class="call">Cấp cứu: gọi 115 hoặc đến cơ sở y tế gần nhất.</p></div></div></section>
+   <section class="sec" id="s-kham"><div class="band wrap"><h2>Lịch tái khám thường gặp</h2><p class="lead" style="margin-bottom:14px">Tính từ ngày mổ. Làm theo đúng ngày ghi trong giấy hẹn của bạn; mang theo giấy ra viện, phim X-quang và đơn thuốc.</p><ul class="tl">${p.kham.map(t=>`<li>${t}</li>`).join('')}</ul></div></section>`;
+}
+function qrpage(){
+  const base=location.href.split('#')[0];
+  return `<div class="band wrap"><h1>Mã QR để in</h1><p class="lead noprint">Mỗi mã mở thẳng trang hướng dẫn của một loại phẫu thuật. In ra dán đầu giường hoặc kèm giấy ra viện. Hãy mở trang này từ địa chỉ chính thức của website để mã QR trỏ đúng địa chỉ.</p>
+  <div class="qrg" style="margin-top:20px">${PROCS.map(p=>`<div class="qrc"><div class="q" data-u="${esc(base+'#'+p.id)}"></div><b>${p.name}</b><small>Quét mã để xem hướng dẫn trước và sau mổ</small></div>`).join('')}</div>
+  <p class="note noprint">Địa chỉ hiện tại: <code>${esc(base)}</code></p></div>`;
+}
+const app=document.getElementById('app');
+function route(force){
+  const h=typeof force==='string'?force:location.hash.slice(1);
+  const p=PROCS.find(x=>x.id===h);
+  app.innerHTML=h==='ma-qr'?qrpage():p?page(p):home();
+  document.title=p?p.name+' – Hướng dẫn người bệnh':'Hướng dẫn người bệnh phẫu thuật';
+  if(h==='ma-qr'){for(const el of app.querySelectorAll('.q')){
+    if(window.QRCode){new QRCode(el,{text:el.dataset.u,width:360,height:360,correctLevel:QRCode.CorrectLevel.M})}
+    else el.textContent='Không tải được thư viện mã QR. Hãy kiểm tra mạng.'}}
+  window.scrollTo(0,0);
+}
+function go(h){try{history.pushState(null,'','#'+h)}catch(_){try{location.hash=h}catch(__){}}route(h)}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const a=e.target.closest('a[href^="#"]:not([data-s])');if(a){e.preventDefault();go(a.getAttribute('href').slice(1));return}
+  const c=e.target.closest('[data-s]');if(c){e.preventDefault();document.getElementById('s-'+c.dataset.s)?.scrollIntoView({behavior:'smooth'})}
+});
+window.addEventListener('hashchange',()=>route());window.addEventListener('popstate',()=>route());
+route();
+}
+</script>
+</body>
+</html>
